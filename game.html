@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: red
+      padding: 50px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Rock Paper Scissors Game</h1>
+
+  <p>Choose one:</p>
+  <button onclick="play('rock')"  >Rock</button>
+  <button onclick="play('paper')">Paper</button>
+  <button onclick="play('scissors')">Scissors</button>
+
+  <div id="result"></div>
+
+  <script>
+    function play(userChoice) {
+      // Computer randomly picks one option
+      const choices = ["rock", "paper", "scissors"];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+      let result = "";
+
+      // Compare user and computer choices
+      if (userChoice === computerChoice) {
+        result = "It's a tie!";
+      } else if (
+        (userChoice === "rock" && computerChoice === "scissors") ||
+        (userChoice === "paper" && computerChoice === "rock") ||
+        (userChoice === "scissors" && computerChoice === "paper")
+      ) {
+        result = "You win!";
+      } else {
+        result = "Computer wins!";
+      }
+
+      // Display result
+      document.getElementById("result").innerHTML =
+        "You chose <b>" + userChoice + "</b><br>" +
+        "Computer chose <b>" + computerChoice + "</b><br>" +
+        "<h3>" + result + "</h3>";
+    }
+  </script>
+</body>
+</html>
